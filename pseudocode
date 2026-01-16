@@ -1,0 +1,79 @@
+ALGORITHM GeneratePasswords
+    Read password length
+
+    Define character sets (capitals, lowercase, digits, symbols)
+    Initialize empty list results
+
+    Set current_position to 0
+    Set current_password to empty
+
+    Set capital_count to 0
+    Set lowercase_count to 0
+    Set digit_count to 0
+    Set symbol_count to 0
+
+    Call Backtrack
+
+    Return results
+END ALGORITHM
+
+FUNCTION Backtrack(position, current_password, counts)
+    if not a valid character to continue
+        return
+    end if
+
+    if position == password_length
+        if password contains at least one character from each category then
+            append password to results
+        end if
+        RETURN
+    end if
+
+    for each valid character in current position do
+        add the character to the new password
+        update the counts of character types
+        call backtrack recursively for the next position
+    end for
+END FUNCTION
+
+FUNCTION GetValidCharacters(position, counts)
+    initialize empty list for valid characters
+
+    if the current position is the first position then
+        add only letter to the list of valid characters
+    else
+        if count < 2 THEN 
+            add to valid list
+        end if
+
+        add remaining characters to valid characters
+    end if
+
+    return valid
+END FUNCTION
+
+// optimisation with pruning
+FUNCTION IsValidToContinue(position, length, count)
+    calculate remaining_positions in the password
+
+    initialize required_categories to 0
+
+    if no capital letter is used
+        increase required_categories
+    end if
+    if no lowercase letter is used
+        increase required_categories
+    end if
+    if no digit is used
+        increase required_categories
+    end if
+    if no symbol is used
+        increase required_categories
+    end if
+
+    if required_categories is > remaining_positions
+        return false --> stop this branch
+    end if
+
+    return true
+END FUNCTION
